@@ -8,8 +8,10 @@ You'll need Chrome 120 or later. No build step is required.
 
 1. [Download the ZIP](https://github.com/Neerajkr-jha/focusguard/archive/refs/heads/main.zip) and extract it, or clone the repository with `git clone https://github.com/Neerajkr-jha/focusguard.git`.
 2. Open `chrome://extensions` in Chrome and enable **Developer mode**.
-3. Click **Load unpacked** and select the inner `focusguard` folder containing `manifest.json`.
+3. Click **Load unpacked** and select the folder where `manifest.json` sits alongside `README.md`. This is usually `focusguard-main` for a ZIP download or `focusguard` for a Git clone.
 4. Open Chrome's Extensions menu and pin **FocusGuard** for easy access.
+
+**Upgrading from the old folder layout?** If Chrome still points to the old nested folder, disable that copy and use **Load unpacked** to select the repository root. Verify the new copy works before removing the old one.
 
 ## Start a session
 
@@ -21,6 +23,7 @@ FocusGuard tracks **one tab at a time**. Following a link in that tab keeps the 
 
 | What you do | What happens |
 | --- | --- |
+| Open FocusGuard on the focus tab | Check your elapsed time, then close the popup to focus. |
 | Switch to another tab | The timer pauses. Chrome shows a notification, and supported pages display a banner with a **Go back** button. |
 | Switch to another app or minimize Chrome | The timer pauses until you return to the focus tab. |
 | Open FocusGuard on another tab | Choose **Return to focus tab** or start a new session here. Starting a new session saves the previous session's time. |
@@ -48,13 +51,27 @@ FocusGuard stores the current session, the most recent completed session, and Yo
 
 Chrome restricts extensions on internal pages such as `chrome://settings`, so reminders cannot appear there. FocusGuard lets you switch tabs and close the browser at any time.
 
+## Project structure
+
+```text
+focusguard/
+|-- icons/
+|-- background.js
+|-- manifest.json
+|-- popup.css
+|-- popup.html
+|-- popup.js
+|-- README.md
+`-- youtube.js
+```
+
 ## Development
 
 The extension uses Manifest V3 and plain JavaScript, HTML, and CSS.
 
-- [manifest.json](focusguard/manifest.json) declares permissions, scripts, and the toolbar popup.
-- [background.js](focusguard/background.js) manages sessions, timing, alerts, and YouTube navigation.
-- [popup.html](focusguard/popup.html), [popup.css](focusguard/popup.css), and [popup.js](focusguard/popup.js) define the popup and its controls.
-- [youtube.js](focusguard/youtube.js) manages YouTube page elements and playback restrictions.
+- [manifest.json](manifest.json) declares permissions, scripts, and the toolbar popup.
+- [background.js](background.js) manages sessions, timing, alerts, and YouTube navigation.
+- [popup.html](popup.html), [popup.css](popup.css), and [popup.js](popup.js) define the popup and its controls.
+- [youtube.js](youtube.js) manages YouTube page elements and playback restrictions.
 
 After editing the files, open `chrome://extensions`, click **Reload** on FocusGuard, and refresh any open YouTube tabs.
