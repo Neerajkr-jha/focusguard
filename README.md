@@ -8,7 +8,7 @@ You'll need Chrome 120 or later. No build step is required.
 
 1. [Download the ZIP](https://github.com/Neerajkr-jha/focusguard/archive/refs/heads/main.zip) and extract it, or clone the repository with `git clone https://github.com/Neerajkr-jha/focusguard.git`.
 2. Open `chrome://extensions` in Chrome and enable **Developer mode**.
-3. Click **Load unpacked** and select the folder where `manifest.json` sits alongside `README.md`. This is usually `focusguard-main` for a ZIP download or `focusguard` for a Git clone.
+3. Click **Load unpacked** and select the folder where `manifest.json` sits alongside `README.md`.
 4. Open Chrome's Extensions menu and pin **FocusGuard** for easy access.
 
 ## Update an existing installation
