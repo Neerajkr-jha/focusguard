@@ -1,0 +1,197 @@
+:root {
+    color-scheme: light dark;
+    --bg: #f4f7fb;
+    --surface: #fff;
+    --ink: #14213d;
+    --muted: #65718a;
+    --line: #e0e7f1;
+    --blue: #315cf5;
+    --blue-hover: #2349d8;
+    --red: #c9364b;
+    --green: #16845b;
+    --amber: #c88717;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0d1426;
+        --surface: #151f35;
+        --ink: #f1f5ff;
+        --muted: #aab6ce;
+        --line: #293753;
+        --blue: #89a2ff;
+        --blue-hover: #a9b9ff;
+        --red: #ff7f8d;
+        --green: #61d6a3;
+        --amber: #ffd16b;
+    }
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    width: 350px;
+    margin: 0;
+    padding: 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 13px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 2px 1px 15px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px
+}
+
+h1 {
+    font-size: 17px;
+    line-height: 1.2;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -.5px
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 12px
+}
+
+.label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .07em
+}
+
+.site {
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    margin-top: 3px
+}
+
+.time {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -1.4px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    margin: 8px 0
+}
+
+.time.small {
+    font-size: 25px
+}
+
+.state {
+    font-weight: 650;
+    display: flex;
+    align-items: center;
+    gap: 7px
+}
+
+.state:before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    border-radius: 50%;
+    background: var(--green)
+}
+
+.paused .state:before {
+    background: var(--amber)
+}
+
+button {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 10px 12px;
+    border-radius: 5px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font: 650 12.5px system-ui, sans-serif;
+    cursor: pointer;
+    transition: background .15s
+}
+
+button:hover {
+    background: color-mix(in srgb, var(--ink) 6%, var(--surface))
+}
+
+button:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px
+}
+
+button.primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff
+}
+
+button.primary:hover {
+    background: var(--blue-hover)
+}
+
+@media(prefers-color-scheme:dark) {
+    button.primary {
+        color: #10172a
+    }
+}
+
+button.danger {
+    color: var(--red);
+}
+
+button.primary, .wide {
+    width: 100%
+}
+
+.actions button {
+    width: 100%
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px
+}
+
+ul {
+    margin: 12px 0 0;
+    padding-left: 19px;
+    color: var(--muted)
+}
+
+li {
+    margin: 4px 0
+}
+
+.err {
+    color: var(--red);
+    font-weight: 650;
+    margin: 9px 0 0;
+    overflow-wrap: anywhere
+}
+
+.muted {
+    color: var(--muted);
+    margin: 0 0 10px
+}
+
+.err:empty {
+    display: none
+}

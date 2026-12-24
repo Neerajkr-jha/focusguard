@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "FocusGuard",
+  "version": "2.0.0",
+  "description": "Turn it on for a tab: times that tab, blocks YouTube Shorts and other videos, and alerts you when you switch away.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "tabs", "alarms", "notifications", "scripting", "webNavigation"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "FocusGuard",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "content_scripts": [
+    { "matches": ["https://www.youtube.com/*"], "js": ["youtube.js"], "run_at": "document_start" }
+  ]
+}
